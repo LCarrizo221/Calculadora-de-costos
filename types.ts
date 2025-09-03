@@ -11,6 +11,15 @@ export interface Insumo {
   fechaCompra: string; // ISO 8601 date string
   stock: number;
   tags?: string[];
+  // Nuevos campos para referencia a factura de origen
+  facturaOrigen?: {
+    id: string;
+    numeroFactura: string;
+    fecha: string;
+  };
+  precioUnitario?: number;
+  importe?: number;
+  cantidad?: number;
 }
 
 // Representa un producto terminado en la colección 'productosTerminados' de Firestore.
@@ -50,4 +59,26 @@ export interface Factura {
   imageUrl?: string; // URL de la imagen de la factura en Firebase Storage
   procesada: boolean;
   insumosRegistrados: Insumo[];
+  fechaProcesamiento?: string; // Fecha cuando se procesó la factura
+}
+
+// Nuevos tipos para el procesamiento de facturas
+export interface ResultadoProcesamientoFactura {
+  insumosCreados: Insumo[];
+  facturaActualizada: Factura;
+}
+
+export interface ResultadoProcesamientoLote {
+  facturaId: string;
+  exito: boolean;
+  resultado?: ResultadoProcesamientoFactura;
+  error?: string;
+}
+
+export interface EstadisticasProcesamiento {
+  facturasProcesadas: number;
+  facturasNoProcesadas: number;
+  totalFacturas: number;
+  totalInsumos: number;
+  porcentajeProcesamiento: number;
 }

@@ -125,6 +125,42 @@ export const insumoService = {
       console.error('Error creando insumos en lote:', error);
       throw error;
     }
+  },
+
+  // Obtener insumos por proveedor
+  async getByProveedor(proveedor) {
+    try {
+      const q = query(
+        collection(db, COLLECTIONS.INSUMOS),
+        where('proveedor', '==', proveedor)
+      );
+      const querySnapshot = await getDocs(q);
+      return querySnapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
+    } catch (error) {
+      console.error('Error obteniendo insumos por proveedor:', error);
+      throw error;
+    }
+  },
+
+  // Obtener insumos por tags
+  async getByTags(tags) {
+    try {
+      const q = query(
+        collection(db, COLLECTIONS.INSUMOS),
+        where('tags', 'array-contains-any', tags)
+      );
+      const querySnapshot = await getDocs(q);
+      return querySnapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
+    } catch (error) {
+      console.error('Error obteniendo insumos por tags:', error);
+      throw error;
+    }
   }
 };
 

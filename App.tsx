@@ -54,9 +54,9 @@ const App: React.FC = () => {
                         <Routes>
                             <Route path="/" element={<Dashboard stockItems={stockItems} />} />
                             <Route path="/cargar-factura" element={<InvoiceUpload onInsumosAdded={(insumos) => setStockItems(prev => [...prev, ...insumos])} onTagsUpdated={setTags} />} />
-                            <Route path="/calcular-artesania" element={<CraftCalculator stockItems={stockItems} setStockItems={setStockItems} allTags={tags} setAllTags={setTags} />} />
+                            <Route path="/calcular-artesania" element={<CraftCalculator />} />
                             <Route path="/venta-insumos" element={<SupplySales />} />
-                            <Route path="/stock" element={<Stock stockItems={stockItems} setStockItems={setStockItems} allTags={tags} setAllTags={setTags}/>} />
+                            <Route path="/stock" element={<Stock />} />
                         </Routes>
                     </main>
                 </div>

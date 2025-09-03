@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Casa Bonita - Calculador de costos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        background: 'oklch(var(--background))',
+                        foreground: 'oklch(var(--foreground))',
+                        card: 'oklch(var(--card))',
+                        'card-foreground': 'oklch(var(--card-foreground))',
+                        popover: 'oklch(var(--popover))',
+                        'popover-foreground': 'oklch(var(--popover-foreground))',
+                        primary: 'oklch(var(--primary))',
+                        'primary-foreground': 'oklch(var(--primary-foreground))',
+                        secondary: 'oklch(var(--secondary))',
+                        'secondary-foreground': 'oklch(var(--secondary-foreground))',
+                        muted: 'oklch(var(--muted))',
+                        'muted-foreground': 'oklch(var(--muted-foreground))',
+                        accent: 'oklch(var(--accent))',
+                        'accent-foreground': 'oklch(var(--accent-foreground))',
+                        destructive: 'oklch(var(--destructive))',
+                        'destructive-foreground': 'oklch(var(--destructive-foreground))',
+                        border: 'oklch(var(--border))',
+                        input: 'oklch(var(--input))',
+                        ring: 'oklch(var(--ring))',
+                        'chart-1': 'oklch(var(--chart-1))',
+                        'chart-2': 'oklch(var(--chart-2))',
+                        'chart-3': 'oklch(var(--chart-3))',
+                        'chart-4': 'oklch(var(--chart-4))',
+                        'chart-5': 'oklch(var(--chart-5))',
+                    },
+                    borderRadius: {
+                        lg: "var(--radius)",
+                        md: "calc(var(--radius) - 2px)",
+                        sm: "calc(var(--radius) - 4px)",
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'Geist', 'sans-serif'],
+                        serif: ['Lora', 'Georgia', 'serif'],
+                        mono: ['Fira Code', 'Courier New', 'monospace'],
+                    },
+                    boxShadow: {
+                        '2xs': 'var(--shadow-2xs)',
+                        'xs': 'var(--shadow-xs)',
+                        'sm': 'var(--shadow-sm)',
+                        'base': 'var(--shadow)', // Renamed from 'shadow' to avoid conflict
+                        'md': 'var(--shadow-md)',
+                        'lg': 'var(--shadow-lg)',
+                        'xl': 'var(--shadow-xl)',
+                        '2xl': 'var(--shadow-2xl)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+      :root {
+        --background: 0.9777 0.0041 301.4256;
+        --foreground: 0.3651 0.0325 287.0807;
+        --card: 1.0000 0 0;
+        --card-foreground: 0.3651 0.0325 287.0807;
+        --popover: 1.0000 0 0;
+        --popover-foreground: 0.3651 0.0325 287.0807;
+        --primary: 0.6104 0.0767 299.7335;
+        --primary-foreground: 0.9777 0.0041 301.4256;
+        --secondary: 0.8957 0.0265 300.2416;
+        --secondary-foreground: 0.3651 0.0325 287.0807;
+        --muted: 0.8906 0.0139 299.7754;
+        --muted-foreground: 0.5288 0.0375 290.7895;
+        --accent: 0.7889 0.0802 359.9375;
+        --accent-foreground: 0.3394 0.0441 1.7583;
+        --destructive: 0.6332 0.1578 22.6734;
+        --destructive-foreground: 0.9777 0.0041 301.4256;
+        --border: 0.8447 0.0226 300.1421;
+        --input: 0.9329 0.0124 301.2783;
+        --ring: 0.6104 0.0767 299.7335;
+        --chart-1: 0.6104 0.0767 299.7335;
+        --chart-2: 0.7889 0.0802 359.9375;
+        --chart-3: 0.7321 0.0749 169.8670;
+        --chart-4: 0.8540 0.0882 76.8292;
+        --chart-5: 0.7857 0.0645 258.0839;
+        --radius: 0.5rem;
+        --shadow-2xs: 1px 2px 5px 1px hsl(0 0% 0% / 0.03);
+        --shadow-xs: 1px 2px 5px 1px hsl(0 0% 0% / 0.03);
+        --shadow-sm: 1px 2px 5px 1px hsl(0 0% 0% / 0.06), 1px 1px 2px 0px hsl(0 0% 0% / 0.06);
+        --shadow: 1px 2px 5px 1px hsl(0 0% 0% / 0.06), 1px 1px 2px 0px hsl(0 0% 0% / 0.06);
+        --shadow-md: 1px 2px 5px 1px hsl(0 0% 0% / 0.06), 1px 2px 4px 0px hsl(0 0% 0% / 0.06);
+        --shadow-lg: 1px 2px 5px 1px hsl(0 0% 0% / 0.06), 1px 4px 6px 0px hsl(0 0% 0% / 0.06);
+        --shadow-xl: 1px 2px 5px 1px hsl(0 0% 0% / 0.06), 1px 8px 10px 0px hsl(0 0% 0% / 0.06);
+        --shadow-2xl: 1px 2px 5px 1px hsl(0 0% 0% / 0.15);
+      }
+      .dark {
+        --background: 0.2166 0.0215 292.8474;
+        --foreground: 0.9053 0.0245 293.5570;
+        --card: 0.2544 0.0301 292.7315;
+        --card-foreground: 0.9053 0.0245 293.5570;
+        --popover: 0.2544 0.0301 292.7315;
+        --popover-foreground: 0.9053 0.0245 293.5570;
+        --primary: 0.7058 0.0777 302.0489;
+        --primary-foreground: 0.2166 0.0215 292.8474;
+        --secondary: 0.4604 0.0472 295.5578;
+        --secondary-foreground: 0.9053 0.0245 293.5570;
+        --muted: 0.2560 0.0320 294.8380;
+        --muted-foreground: 0.6974 0.0282 300.0614;
+        --accent: 0.3181 0.0321 308.6149;
+        --accent-foreground: 0.8391 0.0692 2.6681;
+        --destructive: 0.6875 0.1420 21.4566;
+        --destructive-foreground: 0.2166 0.0215 292.8474;
+        --border: 0.3063 0.0359 293.3367;
+        --input: 0.2847 0.0346 291.2726;
+        --ring: 0.7058 0.0777 302.0489;
+        --chart-1: 0.7058 0.0777 302.0489;
+        --chart-2: 0.8391 0.0692 2.6681;
+        --chart-3: 0.7321 0.0749 169.8670;
+        --chart-4: 0.8540 0.0882 76.8292;
+        --chart-5: 0.7857 0.0645 258.0839;
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.8.2",
+    "recharts": "https://aistudiocdn.com/recharts@^3.1.2"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-background font-sans text-foreground">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>

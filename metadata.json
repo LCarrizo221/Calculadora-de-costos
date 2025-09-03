@@ -1,0 +1,6 @@
+
+{
+  "name": "Casa Bonita - Calculador de costos",
+  "description": "Una aplicación web para calcular los costos de las artesanías, gestionar el inventario de insumos y registrar las ventas.",
+  "requestFramePermissions": []
+}
